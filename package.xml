@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!-- SPDX-FileCopyrightText: 2026 Teruma Yamamoto -->
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+
+<package format="3">
+  <name>internet_speed_display</name>
+
+  <version>1.0.0</version>
+
+  <description>
+    Measure internet download and upload speeds and publish the results.
+  </description>
+
+  <maintainer email="TRyamamototeruma@gmail.com">
+    Teruma Yamamoto
+  </maintainer>
+
+  <license>BSD-3-Clause</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+
+</package>
