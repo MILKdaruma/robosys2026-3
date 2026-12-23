@@ -217,3 +217,58 @@ $ echo '{"download":100000000,"upload":50000000}' | ros2 run internet_speed_disp
 
 以下の場合は標準エラー出力に原因を表示し、終了ステータス1で終了します。
 
+
+- 入力が空の場合
+- JSON形式が正しくない場合
+- 必要な項目が不足している場合
+- 数値以外が入力された場合
+- 負の値が入力された場合
+- 通信速度の測定に失敗した場合
+- 測定時間が120秒を超えた場合
+
+正常終了時の終了ステータスは0です。
+
+複数行の入力でエラーが発生した場合、エラーより前の行の計算結果は標準出力に残ります。
+
+## 注意事項
+
+- 回線速度の測定にはインターネット接続が必要です。
+- 測定時には外部サーバーとのデータ通信が発生します。
+- 回線状況や測定先のサーバーによって測定結果は変化します。
+- 実際の配信間隔には測定時間が含まれます。
+- ノードを停止する場合はCtrl+Cを押してください。
+
+## テスト
+
+GitHub Actionsでは以下の環境で自動テストを行うように設定しています。
+
+### Python単体テスト
+
+- Ubuntu 24.04
+- Python 3.10、3.11、3.12、3.13、3.14
+
+通信速度の単位変換、複数行入力、異常入力、測定失敗時の処理を確認します。
+
+```bash
+$ cd ~/robosys3_ws/src/internet_speed_display
+$ bash test.bash
+```
+
+### ROS 2通信テスト
+
+- Ubuntu 24.04
+- ROS 2 Jazzy
+- Python 3.12
+
+固定の測定値を使用してトピックの配信と受信を確認します。
+
+```bash
+$ source /opt/ros/jazzy/setup.bash
+$ cd ~/robosys3_ws
+$ source install/setup.bash
+$ colcon test --python-testing pytest --packages-select internet_speed_display --return-code-on-test-failure
+$ colcon test-result --verbose
+$ bash src/internet_speed_display/test/ros.bash
+```
+
+##
