@@ -1,0 +1,83 @@
+# SPDX-FileCopyrightText: 2026 Teruma Yamamoto
+# SPDX-License-Identifier: BSD-3-Clause
+
+name: test
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Check Python version
+        run: python3 --version
+
+      - name: Run Python tests
+        run: bash -xv ./test.bash
+
+  jazzy:
+    runs-on: ubuntu-24.04
+
+    container: ros:jazzy-ros-base
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: src/internet_speed_display
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y \
+            python3-colcon-common-extensions \
+            python3-pytest \
+            ros-jazzy-std-msgs \
+            speedtest-cli
+
+      - name: Check environment
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          python3 --version
+          echo "$ROS_DISTRO"
+          speedtest-cli --version
+
+      - name: Build ROS 2 package
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --packages-select internet_speed_display
+
+      - name: Run ROS 2 package tests
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          colcon test \
+            --python-testing pytest \
+            --packages-select internet_speed_display \
+            --return-code-on-test-failure
+          colcon test-result --verbose
+
+      - name: Check ROS 2 topics
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          bash src/internet_speed_display/test/ros.bash
