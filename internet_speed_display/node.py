@@ -25,7 +25,7 @@ class InternetSpeedNode(Node):
 
         self.interval = self.declare_parameter(
             "interval_sec",
-            0.1,
+            0.5,
         ).value
 
         if (
