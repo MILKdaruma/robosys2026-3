@@ -271,4 +271,10 @@ $ colcon test-result --verbose
 $ bash src/internet_speed_display/test/ros.bash
 ```
 
-##
+## ライセンス
+
+このソフトウェアは[BSD-3-Clause](LICENSE)の条件に従って使用および再配布できます。
+
+旧版ではRyuichi Ueda氏の[講義資料](https://github.com/ryuichiueda/slides_marp/tree/master/robosys2024)（CC BY-SA 4.0）とTaro Suzukiの[講義資料](https://github.com/tarolab-cit/lectures/tree/main/robosys2026)（CC BY-SA 4.0）のコードの一部を著者の許可を得て使用しています。
+
+© 2026 Teruma Yamamoto
