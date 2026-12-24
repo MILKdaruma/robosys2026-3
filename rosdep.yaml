@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Teruma Yamamoto
+# SPDX-License-Identifier: BSD-3-Clause
+
+speedtest-cli:
+  ubuntu:
+    noble:
+      - speedtest-cli
