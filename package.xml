@@ -3,12 +3,14 @@
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 
 <package format="3">
+
   <name>internet_speed_display</name>
 
   <version>1.0.0</version>
 
   <description>
-    Measure internet download and upload speeds and publish the results.
+    Measure internet download and upload speeds and publish
+    the results as ROS 2 topics.
   </description>
 
   <maintainer email="TRyamamototeruma@gmail.com">
@@ -19,6 +21,7 @@
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>std_msgs</exec_depend>
+  <exec_depend>speedtest-cli</exec_depend>
 
   <test_depend>python3-pytest</test_depend>
 
