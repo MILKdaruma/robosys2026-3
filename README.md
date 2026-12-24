@@ -132,7 +132,7 @@ $ rosdep install --from-paths src/internet_speed_display --ignore-src -r -y
 
 ### 購読するトピック
 
-ありません。
+なし。
 
 ## 実行方法
 
